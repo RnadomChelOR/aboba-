@@ -1,0 +1,20 @@
+config_version=5
+
+[application]
+
+config/name="VIBE CODING 4X (feat. aboba)"
+run/main_scene="res://scenes/main_menu.tscn"
+config/features=PackedStringArray("4.7")
+
+[autoload]
+
+Settings="*res://scripts/settings.gd"
+GameState="*res://scripts/game_state.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/mode=3
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
