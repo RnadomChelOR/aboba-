@@ -1,0 +1,29 @@
+name: Unpack game archive
+on:
+  push:
+    branches:
+      - chatgpt-unpack-aboba
+    paths:
+      - .github/workflows/unpack-archive.yml
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: chatgpt-unpack-aboba
+      - name: Extract selected archive
+        run: |
+          mkdir -p unpacked_game
+          unzip -q aboba_krasivo.zip -d unpacked_game
+      - name: Commit extracted project files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add unpacked_game
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract aboba_krasivo project for review"
+            git push
+          fi
